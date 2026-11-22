@@ -10,6 +10,12 @@ TriageAI is an intelligent CI failure triage platform that automatically diagnos
 4. **AI-powered triage** — classifying root causes and generating actionable debugging steps
 5. **Issue draft generation** — creating ready-to-file GitHub/Jira issues with context
 
+
+## Demo
+
+[Watch the TriageAI walkthrough](https://drive.google.com/file/d/13TZWNykcnBZdusJi_EuuTj_shtetg-jC/view?usp=drivesdk)
+
+The walkthrough uses fictional CI runs and local deterministic fixtures for triage and embeddings. It shows the running application and previously ingested failures stored in PostgreSQL.
 ## Architecture
 
 ```mermaid
