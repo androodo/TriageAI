@@ -169,16 +169,3 @@ cd backend
 # Make sure PostgreSQL and backend are running first
 python -m scripts.demo_ingest
 ```
-
-
-## Future Improvements
-
-- [ ] Background job queue (Celery/Redis) for async triage processing
-- [ ] Real GitHub Issues / Jira API integration for automatic issue filing
-- [ ] Webhook support for GitHub Actions, Jenkins, GitLab CI
-- [ ] Team/owner assignment based on CODEOWNERS file analysis
-- [ ] Failure trend analytics dashboard (pass rate over time, flaky test detection)
-- [ ] Slack/Teams notifications for triaged failures
-- [ ] Multi-repo support with per-repo triage history
-- [ ] Self-hosted embedding models (Ollama) for privacy-sensitive environments
-- [ ] OpenTelemetry instrumentation for observability
