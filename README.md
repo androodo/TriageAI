@@ -19,32 +19,29 @@ The walkthrough uses fictional CI runs and local deterministic fixtures for tria
 ## Architecture
 
 ```mermaid
-graph TB
+flowchart TB
     subgraph CI["GitHub Actions / CI Provider"]
-        A[Python Test Suite]
+        A["Python test suite"]
     end
-
-    subgraph Ingest["TriageAI Backend"]
-        B[Ingestion API]
-        C[Log Parser Service]
-        D[Embedding Service]
-        E[Similarity Search]
-        F[LLM Triage Engine]
-        G[Issue Draft Generator]
+    subgraph Backend["TriageAI Backend"]
+        B["Ingestion API"]
+        C["Log parser"]
+        D["Embedding service"]
+        E["Similarity search"]
+        F["LLM triage engine"]
+        G["Issue draft generator"]
     end
-
     subgraph Data["Data Layer"]
-        H[(PostgreSQL)]
-        I[(pgvector)]
+        H[("PostgreSQL")]
+        I[("pgvector")]
     end
-
     subgraph UI["Next.js Frontend"]
-        J[Dashboard]
-        K[Run Detail]
-        L[Issue Draft Modal]
+        J["Dashboard"]
+        K["Run detail"]
+        L["Issue draft"]
     end
 
-    A -->|POST /api/runs/ingest| B
+    A -->|"Ingest CI run"| B
     B --> C
     B --> H
     C --> D
@@ -55,11 +52,11 @@ graph TB
     B --> F
     F --> G
     G --> H
-    J -->|GET /api/runs| B
-    K -->|GET /api/runs/:id| B
-    K -->|POST /api/runs/:id/triage| F
-    K -->|GET /api/runs/:id/similar| E
-    L -->|POST /api/runs/:id/issue-draft| G
+    J -->|"List runs"| B
+    K -->|"Get run details"| B
+    K -->|"Run triage"| F
+    K -->|"Find similar failures"| E
+    L -->|"Generate draft"| G
 ```
 
 ## Prerequisites
